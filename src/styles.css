@@ -234,12 +234,10 @@ body {
 
 /* Social Links */
 .socials {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
   gap: 16px;
-  justify-content: center;
-  flex-wrap: nowrap;
-  margin-bottom: 24px;
-  padding: 0 20px;
+  justify-items: center;
 }
 
 .social {
@@ -353,5 +351,38 @@ body {
     width: 48px;
     height: 48px;
     font-size: 18px;
+  }
+}
+
+
+/* Tablets */
+@media (max-width: 768px) {
+  .social {
+    width: 55px;
+    height: 55px;
+    font-size: 20px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .socials {
+    gap: 14px;
+  }
+
+  .social {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+    border-radius: 14px;
+  }
+}
+
+/* Very small devices */
+@media (max-width: 360px) {
+  .social {
+    width: 45px;
+    height: 45px;
+    font-size: 16px;
   }
 }
