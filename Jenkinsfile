@@ -3,7 +3,6 @@ pipeline {
 
     tools {
         nodejs "node20"
-        sonarRunner "sonar-scanner"
     }
 
     stages {
@@ -28,8 +27,9 @@ pipeline {
 
         stage('SonarQube Scan') {
             steps {
+                def scannerHome = tool 'sonar-scanner'
                 sh '''
-                sonar-scanner \
+                ${scannerHome}/bin/sonar-scanner \
                 -Dsonar.projectKey=socialsapp \
                 -Dsonar.sources=. \
                 -Dsonar.host.url=http://20.42.101.44:9000 \
