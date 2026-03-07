@@ -8,10 +8,10 @@ pipeline {
     stages {
 
         stage('Clone Code') {
-            steps {
-                git 'https://github.com/Chitraksh09error/mySocials.git'
-            }
+    steps {
+        git branch: 'main', url: 'https://github.com/Chitraksh09error/mySocials.git'
         }
+    }
 
         stage('Install Dependencies') {
             steps {
