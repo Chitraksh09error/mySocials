@@ -8,10 +8,10 @@ pipeline {
     stages {
 
         stage('Clone Code') {
-    steps {
-        git branch: 'main', url: 'https://github.com/Chitraksh09error/mySocials.git'
+            steps {
+                git branch: 'main', url: 'https://github.com/Chitraksh09error/mySocials.git'
+            }
         }
-    }
 
         stage('Install Dependencies') {
             steps {
@@ -27,14 +27,17 @@ pipeline {
 
         stage('SonarQube Scan') {
             steps {
-                def scannerHome = tool 'sonar-scanner'
-                sh '''
-                ${scannerHome}/bin/sonar-scanner \
-                -Dsonar.projectKey=socialsapp \
-                -Dsonar.sources=. \
-                -Dsonar.host.url=http://20.42.101.44:9000 \
-                -Dsonar.login= sqp_696c238d6843d3189e1a404399145eea81f718f2
-                '''
+                script {
+                    def scannerHome = tool('sonar-scanner')
+
+                    sh """
+                    ${scannerHome}/bin/sonar-scanner \
+                    -Dsonar.projectKey=socialsapp \
+                    -Dsonar.sources=. \
+                    -Dsonar.host.url=http://20.42.101.44:9000 \
+                    -Dsonar.login=sqp_696c238d6843d3189e1a404399145eea81f718f2
+                    """
+                }
             }
         }
 
